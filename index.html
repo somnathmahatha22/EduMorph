@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 id="appName">EduMorph</h2>
+        <nav>
+            <a href="#dashboardTop" class="active" id="navDashboard">Dashboard</a>
+            <a href="#attendanceCard" id="navAttendance">My Attendance</a>
+            <a href="#assignmentCard" id="navAssignments">Assignments</a>
+            <a href="#examCard" id="navExams">Examinations</a>
+            <a href="#plannerSection" id="navPlanner">Study Planner</a>
+</nav>
+    </aside>
+
+    <main class="main-content" id="dashboardTop">
+
+        
+        <header>
+    <div class="header-top">
+        <div>
+            <h1 id="welcomeTitle">Good Morning, Student!</h1>
+            <p id="welcomeSubtitle">
+                Welcome to your personalized learning workspace.
+            </p>
+        </div>
+
+        <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+        </select>
+    </div>
+        </header>
+
+        
+        <section class="intent-section">
+  <h2 id="intentHeading">What would you like to do today?</h2>
+  <input type="text" id="intentInput" placeholder="Tell us your goal...">
+  <button id="intentButton">Go</button>
+        </section>
+
+<!-- Personalized Recommendation -->
+<div class="recommendation-section">
+    <h2 id="recommendationTitle">💡 Your Smart Recommendation</h2>
+    <p id="recommendationMessage">
+        Enter your goal to receive a personalized recommendation.
+    </p>
+</div>
+<!-- Task Priority -->
+<div class="priority-section" id="prioritySection" style="display: none;">
+    <h2>Task Priority</h2>
+    <p id="urgencyDisplay"></p>
+</div>
+<!-- Dynamic Task Workspace -->
+<section class="dynamic-workspace" id="dynamicWorkspace">
+
+    <h2 id="workspaceTitle">Your Learning Workspace</h2>
+
+    <div id="workspaceContent">
+        <p id="workspaceMessage">
+            Enter your goal to see tools designed for your needs.
+        </p>
+    </div>
+
+</section>
+<h2 id="taskPriorityTitle">My Task Priority List</h2>
+
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter your task"
+    >
+
+    <select id="taskPriority">
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+    </select>
+
+    <button id="addTaskButton">Add Task</button>
+    <select id="taskFilter">
+    <option value="All">All Tasks</option>
+    <option value="High">High Priority</option>
+    <option value="Medium">Medium Priority</option>
+    <option value="Low">Low Priority</option>
+    <option value="Completed">Completed Tasks</option>
+</select>
+
+    <ul id="taskList"></ul>
+</section>
+
+
+        <section class="overview">
+
+            <div class="card" id="attendanceCard">
+                <h3 id="attendanceTitle">Attendance</h3>
+                <p>85%</p>
+            </div>
+
+            <div class="card" id="assignmentCard">
+                <h3 id="assignmentTitle">Assignments</h3>
+                <p>4 Pending</p>
+            </div>
+
+            <div class="card" id="examCard">
+                <h3 id="examTitle">Upcoming Exams</h3>
+                <p>2 Exams</p>
+            </div>
+
+            <div class="card" id="progressCard">
+                <h3 id="progressTitle">Study Progress</h3>
+                <p>70%</p>
+            </div>
+
+        </section>
+        <div class="feedback-section">
+            <h3 id="feedbackTitle">Was this dashboard arrangement helpful?</h3>
+
+            <button id="helpfulBtn">👍 Helpful</button>
+            <button id="notHelpfulBtn">👎 Not Helpful</button>
+
+            <p id="feedbackMessage"></p>
+        </div>
+        <div class="personalization-section">
+            <h2>My Personalization</h2>
+
+            <p>
+    <span id="savedPreferenceLabel">Saved Preference:</span>
+    <span id="savedPreference">None</span>
+</p>
+
+<p>
+    <span id="savedFeedbackLabel">Last Feedback:</span>
+    <span id="savedFeedback">None</span>
+</p>
+            <button id="resetPreferenceBtn">Reset Preferences</button>
+        </div>
+
+        <section class="tasks" id="tasks">
+            <h2 id="tasksTitle">Upcoming Tasks</h2>
+            <p id="task1"></p>
+            <p id="task2"></p>
+            <p id="task3"></p>
+        </section>
+<section class="planner-section" id="plannerSection">
+    <h2 id="studyPlannerTitle">My Study Planner</h2>
+
+    <p id="plannerDescription">
+        Organize your study activities and manage your time.
+    </p>
+
+    <div class="card">
+        <h3 id="todayGoalTitle">Today's Study Goal</h3>
+        <p id="goalDescription">
+            Plan your subjects and revision activities.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3 id="studyReminderTitle">Study Reminder</h3>
+        <p id="reminderDescription">
+            Stay consistent with your daily study routine.
+        </p>
+    </div>
+    <div class="card">
+    <h3 id="addStudySessionTitle">Add Study Session</h3>
+
+    <input type="text" id="studySubject" placeholder="Enter subject">
+
+    <input type="number" id="studyDuration" min="1" placeholder="Duration in minutes">
+
+    <button id="addStudySessionButton" onclick="addStudySession()">Add Session</button>
+    <div id="studyProgressSummary" class="card">
+    <h3 id="studyProgressTitle">Study Progress Summary</h3>
+    <p><span id="totalSessionsLabel">Total Sessions:</span> <span id="totalSessions">0</span></p>
+<p><span id="completedSessionsLabel">Completed:</span> <span id="completedSessions">0</span></p>
+<p><span id="pendingSessionsLabel">Pending:</span> <span id="pendingSessions">0</span></p>
+<p><span id="totalStudyMinutesLabel">Total Study Minutes:</span> <span id="totalStudyMinutes">0</span></p>
+</div>
+
+    <div id="studySessionList"></div>
+
+</div>
+
+</section>
+
+<!-- Learning Activity Section -->
+<section class="activity-section">
+    <h2 id="learningActivityTitle">My Learning Activity</h2>
+    <div id="learningActivity">
+    </div>
+</section>
+
+        
+
+    </main>
+
+</div>
+<script src="./lang.js"></script>
+<script src="./intent.js"></script>
+</body>
+</html>
